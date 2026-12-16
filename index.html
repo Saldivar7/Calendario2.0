@@ -84,7 +84,7 @@
                     <i class="fa-solid fa-calendar-check"></i>
                 </div>
                 <h1 class="text-xl font-bold">Gestão de Eventos & Brindes</h1>
-                <p id="auth-domain-hint" class="text-xs text-red-100 mt-1">Acesso restrito ao São Camilo Brasil </p>
+                <p id="auth-domain-hint" class="text-xs text-red-100 mt-1">Acesso restrito ao São Camilo Brasil</p>
             </div>
 
             <!-- Mode Switcher: Entrar / Criar Senha -->
@@ -230,7 +230,7 @@
             <!-- MODULE 1: CALENDAR & DYNAMIC TABS          -->
             <!-- ========================================== -->
             <section id="module-calendar" class="space-y-5">
-                
+
                 <!-- Dynamic Tabs Bar -->
                 <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
                     <div id="dynamic-tabs-list" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 flex-1"></div>
@@ -349,12 +349,16 @@
                             </span>
                             <span>Catálogo e Estoque de Brindes</span>
                         </h2>
-                        <p class="text-sm text-slate-500 mt-1">Gerencie os brindes disponíveis para eventos, ações de endomarketing e visitas institucionais.</p>
+                        <p class="text-sm text-slate-500 mt-1">Gerencie os brindes disponíveis, custos unitários e estoque para eventos.</p>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-3">
                         <div class="bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-right">
                             <span class="text-xs text-slate-500 block">Total em Estoque</span>
                             <span id="total-gifts-stock" class="text-lg font-bold text-slate-900">0 un.</span>
+                        </div>
+                        <div class="bg-amber-50/70 px-4 py-2 rounded-xl border border-amber-200/80 text-right">
+                            <span class="text-xs text-amber-700 block">Valor em Estoque</span>
+                            <span id="total-gifts-stock-value" class="text-lg font-bold text-amber-900">R$ 0,00</span>
                         </div>
                         <button onclick="openGiftModal()" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-plus"></i>
@@ -385,7 +389,7 @@
                             </span>
                             <span>Gráficos & Fechamento Anual de Eventos</span>
                         </h2>
-                        <p class="text-sm text-slate-500 mt-1">Acompanhe o desempenho anual, total de eventos realizados e a distribuição por categoria.</p>
+                        <p class="text-sm text-slate-500 mt-1">Acompanhe o desempenho anual, eventos por categoria e o uso/custo de brindes no ano.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3 no-print">
                         <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
@@ -403,22 +407,22 @@
                     </div>
                 </div>
 
-                <!-- KPI Summary Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- KPI Summary Cards (Events + Gifts Usage & Cost) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total de Eventos no Ano</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Eventos no Ano</span>
                             <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-calendar-days"></i></span>
                         </div>
                         <div class="mt-3 flex items-baseline gap-2">
                             <span id="kpi-total-year" class="text-3xl font-extrabold text-slate-900">0</span>
-                            <span class="text-xs text-slate-500 font-medium">eventos registrados</span>
+                            <span class="text-xs text-slate-500 font-medium">registrados</span>
                         </div>
                     </div>
 
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Eventos Realizados</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Realizados</span>
                             <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-check-double"></i></span>
                         </div>
                         <div class="mt-3 flex items-baseline gap-2">
@@ -429,7 +433,7 @@
 
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Próximos / Agendados</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Agendados</span>
                             <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-regular fa-clock"></i></span>
                         </div>
                         <div class="mt-3 flex items-baseline gap-2">
@@ -446,6 +450,28 @@
                         <div class="mt-3">
                             <span id="kpi-top-category" class="text-base font-bold text-slate-900 line-clamp-1">-</span>
                             <span id="kpi-top-category-count" class="text-xs text-slate-500 block mt-0.5">0 eventos</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Brindes Usados</span>
+                            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-gift"></i></span>
+                        </div>
+                        <div class="mt-3 flex items-baseline gap-2">
+                            <span id="kpi-gifts-used-year" class="text-3xl font-extrabold text-amber-600">0</span>
+                            <span class="text-xs text-slate-500 font-medium">un. no ano</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Custo Brindes</span>
+                            <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-coins"></i></span>
+                        </div>
+                        <div class="mt-3">
+                            <span id="kpi-gifts-cost-year" class="text-xl font-extrabold text-slate-900 block">R$ 0,00</span>
+                            <span class="text-xs text-slate-500 font-medium">total no ano</span>
                         </div>
                     </div>
                 </div>
@@ -466,6 +492,30 @@
                         <div class="relative flex-1 min-h-[260px]">
                             <canvas id="chart-monthly-bar"></canvas>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Annual Gifts Usage & Cost Breakdown Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-200 bg-amber-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Consumo e Custo de Brindes no Ano</h3>
+                            <p class="text-xs text-slate-500">Quantidade utilizada nos eventos do ano selecionado e custo acumulado por item.</p>
+                        </div>
+                        <span id="gifts-closing-year-badge" class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full self-start sm:self-auto">Ano: 2026</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3.5 px-6">Brinde</th>
+                                    <th class="py-3.5 px-4 text-right">Valor Unitário</th>
+                                    <th class="py-3.5 px-4 text-center">Qtd. Usada no Ano</th>
+                                    <th class="py-3.5 px-6 text-right">Custo Total no Ano</th>
+                                </tr>
+                            </thead>
+                            <tbody id="annual-gifts-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+                        </table>
                     </div>
                 </div>
 
@@ -628,8 +678,8 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Brindes Previstos (Opcional)</label>
-                    <div id="event-gifts-checkboxes" class="max-h-28 overflow-y-auto border border-slate-200 rounded-xl p-2.5 bg-slate-50 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Brindes Previstos / Usados e Quantidade</label>
+                    <div id="event-gifts-checkboxes" class="max-h-36 overflow-y-auto border border-slate-200 rounded-xl p-2.5 bg-slate-50 space-y-1.5 text-xs"></div>
                 </div>
 
                 <div>
@@ -674,9 +724,15 @@
                     <textarea id="gift-description" rows="3" required placeholder="Cor, material, gravação da logo, embalagem..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"></textarea>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Quantidade em Estoque *</label>
-                    <input type="number" id="gift-quantity" min="0" required value="50" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Quantidade em Estoque *</label>
+                        <input type="number" id="gift-quantity" min="0" required value="50" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Valor Unitário (R$) *</label>
+                        <input type="number" id="gift-unit-price" min="0" step="0.01" required value="0.00" placeholder="Ex: 15.90" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500">
+                    </div>
                 </div>
 
                 <div>
@@ -817,6 +873,16 @@
         let currentUser = null;
         let appInitialized = false;
         let authMode = 'login'; // 'login' | 'signup'
+
+        function formatBRL(value) {
+            return (Number(value) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function getEventGiftQty(ev, giftId) {
+            const rawQty = ev?.giftQuantities?.[giftId];
+            const parsed = parseInt(rawQty, 10);
+            return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+        }
 
         function isAllowedOrgEmail(email) {
             if (!ALLOWED_EMAIL_DOMAINS.length) return true;
@@ -1063,7 +1129,8 @@
                     location: 'Auditório Metalúrgica Sul',
                     status: 'completed',
                     description: 'Ação preventiva de saúde, aferição de pressão, bioimpedância e entrega de kits institucionais.',
-                    giftIds: ['gift-1', 'gift-3']
+                    giftIds: ['gift-1', 'gift-3'],
+                    giftQuantities: { 'gift-1': 15, 'gift-3': 30 }
                 },
                 {
                     id: 'ev-102',
@@ -1075,7 +1142,8 @@
                     location: 'Unidade Central - Sala 02',
                     status: 'upcoming',
                     description: 'Palestra interativa para colaboradores com coffee break saudável e sorteio de brindes.',
-                    giftIds: ['gift-2']
+                    giftIds: ['gift-2'],
+                    giftQuantities: { 'gift-2': 20 }
                 },
                 {
                     id: 'ev-103',
@@ -1087,7 +1155,8 @@
                     location: 'Complexo Hospitalar - Bloco B',
                     status: 'upcoming',
                     description: 'Cerimônia oficial de abertura com presença da diretoria, imprensa e convidados.',
-                    giftIds: ['gift-1', 'gift-2']
+                    giftIds: ['gift-1', 'gift-2'],
+                    giftQuantities: { 'gift-1': 10, 'gift-2': 10 }
                 },
                 {
                     id: 'ev-104',
@@ -1099,7 +1168,8 @@
                     location: 'Parque Municipal',
                     status: 'completed',
                     description: 'Estande de hidratação e alongamento patrocinado pela instituição.',
-                    giftIds: ['gift-3']
+                    giftIds: ['gift-3'],
+                    giftQuantities: { 'gift-3': 50 }
                 },
                 {
                     id: 'ev-105',
@@ -1111,7 +1181,8 @@
                     location: 'Centro de Convenções',
                     status: 'upcoming',
                     description: 'Encontro técnico com palestras, workshops e networking.',
-                    giftIds: ['gift-2']
+                    giftIds: ['gift-2'],
+                    giftQuantities: { 'gift-2': 25 }
                 }
             ];
         }
@@ -1122,6 +1193,7 @@
                 name: 'Garrafa Térmica Inox 500ml',
                 description: 'Garrafa térmica parede dupla em aço inox com gravação a laser da marca institucional.',
                 quantity: 120,
+                unitPrice: 24.90,
                 image: 'https://placehold.co/400x300/fee2e2/dc2626?text=Garrafa+Inox'
             },
             {
@@ -1129,6 +1201,7 @@
                 name: 'Caderno Executivo + Caneta Touch',
                 description: 'Caderno capa dura emborrachada (80 folhas pautadas) acompanhado de caneta metálica.',
                 quantity: 85,
+                unitPrice: 14.50,
                 image: 'https://placehold.co/400x300/e0e7ff/2563eb?text=Kit+Caderno'
             },
             {
@@ -1136,6 +1209,7 @@
                 name: 'Ecobag Algodão Cru Personalizada',
                 description: 'Sacola ecológica 100% algodão reforçada para ações externas e eventos patrocinados.',
                 quantity: 240,
+                unitPrice: 8.75,
                 image: 'https://placehold.co/400x300/fef3c7/d97706?text=Ecobag+Saudavel'
             }
         ];
@@ -1927,12 +2001,16 @@
 
             if (linkedGifts.length > 0) {
                 giftsSection.classList.remove('hidden');
-                giftsList.innerHTML = linkedGifts.map(g => `
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
-                        <i class="fa-solid fa-gift text-amber-600"></i>
-                        ${escapeHtml(g.name)}
-                    </span>
-                `).join('');
+                giftsList.innerHTML = linkedGifts.map(g => {
+                    const qty = getEventGiftQty(ev, g.id);
+                    const subtotal = qty * (Number(g.unitPrice) || 0);
+                    return `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
+                            <i class="fa-solid fa-gift text-amber-600"></i>
+                            ${escapeHtml(g.name)} (${qty} un. · ${formatBRL(subtotal)})
+                        </span>
+                    `;
+                }).join('');
             } else {
                 giftsSection.classList.add('hidden');
             }
@@ -1958,37 +2036,42 @@
             const tabSelect = document.getElementById('event-tab');
             tabSelect.innerHTML = appState.tabs.map(tab => `<option value="${tab.id}">${escapeHtml(tab.name)}</option>`).join('');
 
+            const existingEv = eventId ? appState.events.find(e => e.id === eventId) : null;
+            const selectedGifts = existingEv?.giftIds || [];
+
             const giftsBox = document.getElementById('event-gifts-checkboxes');
             if (appState.gifts.length === 0) {
-                giftsBox.innerHTML = '<span class="text-slate-400 col-span-2">Nenhum brinde cadastrado no catálogo.</span>';
+                giftsBox.innerHTML = '<span class="text-slate-400">Nenhum brinde cadastrado no catálogo.</span>';
             } else {
-                giftsBox.innerHTML = appState.gifts.map(g => `
-                    <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-white rounded">
-                        <input type="checkbox" name="event-gift-chk" value="${g.id}" class="rounded text-red-600 focus:ring-red-500">
-                        <span class="truncate text-slate-700 font-medium">${escapeHtml(g.name)} (${g.quantity} un.)</span>
-                    </label>
-                `).join('');
+                giftsBox.innerHTML = appState.gifts.map(g => {
+                    const checked = selectedGifts.includes(g.id);
+                    const qtyVal = checked ? getEventGiftQty(existingEv, g.id) : 1;
+                    return `
+                        <div class="flex items-center justify-between gap-2 p-1.5 bg-white rounded-lg border border-slate-100">
+                            <label class="flex items-center gap-2 cursor-pointer min-w-0 flex-1">
+                                <input type="checkbox" name="event-gift-chk" value="${g.id}" ${checked ? 'checked' : ''} class="rounded text-red-600 focus:ring-red-500">
+                                <span class="truncate text-slate-700 font-medium">${escapeHtml(g.name)} (${formatBRL(g.unitPrice)})</span>
+                            </label>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <span class="text-[11px] text-slate-400">Qtd:</span>
+                                <input type="number" min="1" value="${qtyVal}" data-gift-qty="${g.id}" class="w-16 px-2 py-1 border border-slate-200 rounded-md text-xs text-right font-semibold text-slate-800 focus:outline-none focus:border-red-500">
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
 
-            if (eventId) {
-                const ev = appState.events.find(e => e.id === eventId);
-                if (!ev) return;
-
+            if (existingEv) {
                 formTitle.textContent = 'Editar Evento';
-                document.getElementById('event-id').value = ev.id;
-                document.getElementById('event-title').value = ev.title;
-                typeSelect.value = ev.typeId;
-                tabSelect.value = ev.tabId || 'tab-all';
-                document.getElementById('event-date').value = ev.date;
-                document.getElementById('event-time').value = ev.time || '09:00';
-                document.getElementById('event-status').value = ev.status || 'upcoming';
-                document.getElementById('event-location').value = ev.location || '';
-                document.getElementById('event-description').value = ev.description || '';
-
-                const selectedGifts = ev.giftIds || [];
-                document.querySelectorAll('input[name="event-gift-chk"]').forEach(chk => {
-                    chk.checked = selectedGifts.includes(chk.value);
-                });
+                document.getElementById('event-id').value = existingEv.id;
+                document.getElementById('event-title').value = existingEv.title;
+                typeSelect.value = existingEv.typeId;
+                tabSelect.value = existingEv.tabId || 'tab-all';
+                document.getElementById('event-date').value = existingEv.date;
+                document.getElementById('event-time').value = existingEv.time || '09:00';
+                document.getElementById('event-status').value = existingEv.status || 'upcoming';
+                document.getElementById('event-location').value = existingEv.location || '';
+                document.getElementById('event-description').value = existingEv.description || '';
             } else {
                 formTitle.textContent = 'Novo Evento';
                 document.getElementById('event-id').value = '';
@@ -2022,6 +2105,12 @@
             const editedAt = new Date().toISOString();
 
             const giftIds = Array.from(document.querySelectorAll('input[name="event-gift-chk"]:checked')).map(c => c.value);
+            const giftQuantities = {};
+            giftIds.forEach(gid => {
+                const qtyInput = document.querySelector(`input[data-gift-qty="${gid}"]`);
+                const parsed = parseInt(qtyInput?.value, 10);
+                giftQuantities[gid] = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+            });
 
             if (!title || !date) return;
 
@@ -2039,6 +2128,7 @@
                         location,
                         description,
                         giftIds,
+                        giftQuantities,
                         lastEditedBy: editor,
                         lastEditedAt: editedAt
                     };
@@ -2056,6 +2146,7 @@
                     location,
                     description,
                     giftIds,
+                    giftQuantities,
                     lastEditedBy: editor,
                     lastEditedAt: editedAt
                 });
@@ -2092,7 +2183,10 @@
             );
 
             const totalStock = appState.gifts.reduce((acc, g) => acc + (Number(g.quantity) || 0), 0);
+            const totalStockValue = appState.gifts.reduce((acc, g) => acc + ((Number(g.quantity) || 0) * (Number(g.unitPrice) || 0)), 0);
+
             document.getElementById('total-gifts-stock').textContent = `${totalStock} un.`;
+            document.getElementById('total-gifts-stock-value').textContent = formatBRL(totalStockValue);
             updateGiftNavBadge();
 
             if (filtered.length === 0) {
@@ -2100,7 +2194,7 @@
                     <div class="col-span-full py-14 text-center bg-white rounded-2xl border border-dashed border-slate-300">
                         <i class="fa-solid fa-gift text-4xl text-slate-300 mb-3"></i>
                         <h3 class="text-base font-bold text-slate-700">Nenhum brinde encontrado</h3>
-                        <p class="text-xs text-slate-500 mt-1 mb-4">Cadastre os itens promocionais com foto, descrição e quantidade.</p>
+                        <p class="text-xs text-slate-500 mt-1 mb-4">Cadastre os itens promocionais com foto, descrição, custo unitário e quantidade.</p>
                         <button onclick="openGiftModal()" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-sm">
                             + Cadastrar Primeiro Brinde
                         </button>
@@ -2112,6 +2206,7 @@
             container.innerHTML = filtered.map(gift => {
                 const stockColor = gift.quantity > 20 ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : (gift.quantity > 0 ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-red-700 bg-red-50 border-red-200');
                 const imgSrc = gift.image || 'https://placehold.co/400x300/f1f5f9/64748b?text=Sem+Foto';
+                const unitPrice = Number(gift.unitPrice) || 0;
                 const auditLine = gift.lastEditedBy
                     ? `<p class="text-[11px] text-slate-400 mt-2">Editado por ${escapeHtml(gift.lastEditedBy)}</p>`
                     : '';
@@ -2129,6 +2224,9 @@
                             </div>
                             <div class="p-4">
                                 <h3 class="text-base font-bold text-slate-900 line-clamp-1">${escapeHtml(gift.name)}</h3>
+                                <p class="text-xs font-bold text-amber-700 mt-1">
+                                    Custo unitário: ${formatBRL(unitPrice)}
+                                </p>
                                 <p class="text-xs text-slate-600 mt-1.5 line-clamp-3 leading-relaxed">
                                     ${escapeHtml(gift.description)}
                                 </p>
@@ -2186,6 +2284,7 @@
                 document.getElementById('gift-name').value = gift.name;
                 document.getElementById('gift-description').value = gift.description;
                 document.getElementById('gift-quantity').value = gift.quantity;
+                document.getElementById('gift-unit-price').value = (Number(gift.unitPrice) || 0).toFixed(2);
                 document.getElementById('gift-image-url').value = gift.image || '';
                 preview.src = gift.image || 'https://placehold.co/120x120/fef3c7/d97706?text=Brinde';
             } else {
@@ -2194,6 +2293,7 @@
                 document.getElementById('gift-name').value = '';
                 document.getElementById('gift-description').value = '';
                 document.getElementById('gift-quantity').value = 50;
+                document.getElementById('gift-unit-price').value = '0.00';
                 document.getElementById('gift-image-url').value = '';
                 preview.src = 'https://placehold.co/120x120/fef3c7/d97706?text=Brinde';
             }
@@ -2237,6 +2337,7 @@
             const name = document.getElementById('gift-name').value.trim();
             const description = document.getElementById('gift-description').value.trim();
             const quantity = Math.max(0, parseInt(document.getElementById('gift-quantity').value, 10) || 0);
+            const unitPrice = Math.max(0, parseFloat(document.getElementById('gift-unit-price').value) || 0);
             const image = document.getElementById('gift-image-url').value.trim() || 'https://placehold.co/400x300/fef3c7/d97706?text=Brinde';
             const editor = getCurrentEditorLabel();
             const editedAt = new Date().toISOString();
@@ -2251,6 +2352,7 @@
                         name,
                         description,
                         quantity,
+                        unitPrice,
                         image,
                         lastEditedBy: editor,
                         lastEditedAt: editedAt
@@ -2263,6 +2365,7 @@
                     name,
                     description,
                     quantity,
+                    unitPrice,
                     image,
                     lastEditedBy: editor,
                     lastEditedAt: editedAt
@@ -2285,10 +2388,58 @@
         // ------------------------------------------
         // 8. ANNUAL REPORTS & CHARTS (CHART.JS)
         // ------------------------------------------
+        function calculateYearGiftUsage(yearEvents) {
+            const usageMap = {};
+            appState.gifts.forEach(g => {
+                usageMap[g.id] = {
+                    id: g.id,
+                    name: g.name,
+                    unitPrice: Number(g.unitPrice) || 0,
+                    usedQty: 0,
+                    totalCost: 0
+                };
+            });
+
+            let totalUnitsUsed = 0;
+            let totalGiftsCost = 0;
+
+            yearEvents.forEach(ev => {
+                (ev.giftIds || []).forEach(gid => {
+                    const qty = getEventGiftQty(ev, gid);
+                    const catalogGift = appState.gifts.find(g => g.id === gid);
+                    const unitPrice = catalogGift ? (Number(catalogGift.unitPrice) || 0) : 0;
+
+                    if (!usageMap[gid]) {
+                        usageMap[gid] = {
+                            id: gid,
+                            name: catalogGift ? catalogGift.name : 'Brinde removido',
+                            unitPrice,
+                            usedQty: 0,
+                            totalCost: 0
+                        };
+                    }
+
+                    const cost = qty * usageMap[gid].unitPrice;
+                    usageMap[gid].usedQty += qty;
+                    usageMap[gid].totalCost += cost;
+
+                    totalUnitsUsed += qty;
+                    totalGiftsCost += cost;
+                });
+            });
+
+            return {
+                items: Object.values(usageMap),
+                totalUnitsUsed,
+                totalGiftsCost
+            };
+        }
+
         function renderReports() {
             const selectedYear = parseInt(document.getElementById('report-year-select').value, 10);
             appState.reportYear = selectedYear;
             document.getElementById('closing-year-badge').textContent = `Ano: ${selectedYear}`;
+            document.getElementById('gifts-closing-year-badge').textContent = `Ano: ${selectedYear}`;
 
             const yearEvents = appState.events.filter(ev => ev.date.startsWith(`${selectedYear}-`));
             const totalYear = yearEvents.length;
@@ -2300,6 +2451,27 @@
             document.getElementById('kpi-completed-year').textContent = completedYear;
             document.getElementById('kpi-completed-pct').textContent = `(${completedPct}%)`;
             document.getElementById('kpi-upcoming-year').textContent = upcomingYear;
+
+            const giftUsage = calculateYearGiftUsage(yearEvents);
+            document.getElementById('kpi-gifts-used-year').textContent = giftUsage.totalUnitsUsed;
+            document.getElementById('kpi-gifts-cost-year').textContent = formatBRL(giftUsage.totalGiftsCost);
+
+            const giftsTbody = document.getElementById('annual-gifts-tbody');
+            giftsTbody.innerHTML = giftUsage.items.map(item => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3.5 px-6 font-semibold text-slate-800">${escapeHtml(item.name)}</td>
+                    <td class="py-3.5 px-4 text-right text-slate-600 font-medium">${formatBRL(item.unitPrice)}</td>
+                    <td class="py-3.5 px-4 text-center font-bold text-amber-700">${item.usedQty} un.</td>
+                    <td class="py-3.5 px-6 text-right font-bold text-slate-900">${formatBRL(item.totalCost)}</td>
+                </tr>
+            `).join('') + `
+                <tr class="bg-amber-50/60 font-bold text-slate-900 border-t-2 border-slate-300">
+                    <td class="py-3.5 px-6">TOTAL DE BRINDES (${selectedYear})</td>
+                    <td class="py-3.5 px-4 text-right text-xs text-slate-500">-</td>
+                    <td class="py-3.5 px-4 text-center text-base text-amber-800">${giftUsage.totalUnitsUsed} un.</td>
+                    <td class="py-3.5 px-6 text-right text-base text-slate-900">${formatBRL(giftUsage.totalGiftsCost)}</td>
+                </tr>
+            `;
 
             const typeStats = appState.eventTypes.map(type => {
                 const matching = yearEvents.filter(ev => ev.typeId === type.id);
@@ -2445,18 +2617,30 @@
         function exportAnnualCSV() {
             const year = appState.reportYear;
             const yearEvents = appState.events.filter(ev => ev.date.startsWith(`${year}-`));
+            const giftUsage = calculateYearGiftUsage(yearEvents);
 
             let csv = '\uFEFF';
             csv += `Relatório Anual de Eventos - ${year}\n`;
-            csv += 'Data;Horário;Nome do Evento;Tipo de Evento;Status;Local/Unidade;Última Edição\n';
+            csv += 'Data;Horário;Nome do Evento;Tipo de Evento;Status;Local/Unidade;Custo Brindes no Evento;Última Edição\n';
 
             yearEvents
                 .sort((a, b) => a.date.localeCompare(b.date))
                 .forEach(ev => {
                     const type = getEventTypeById(ev.typeId);
                     const statusLabel = ev.status === 'completed' ? 'Realizado' : 'Agendado';
-                    csv += `${formatDateBR(ev.date)};${ev.time || ''};"${ev.title.replace(/"/g, '""')}";"${type.name}";${statusLabel};"${(ev.location || '').replace(/"/g, '""')}";"${(ev.lastEditedBy || '').replace(/"/g, '""')}"\n`;
+                    const eventGiftsCost = (ev.giftIds || []).reduce((sum, gid) => {
+                        const g = appState.gifts.find(item => item.id === gid);
+                        return sum + (getEventGiftQty(ev, gid) * (Number(g?.unitPrice) || 0));
+                    }, 0);
+                    csv += `${formatDateBR(ev.date)};${ev.time || ''};"${ev.title.replace(/"/g, '""')}";"${type.name}";${statusLabel};"${(ev.location || '').replace(/"/g, '""')}";"${formatBRL(eventGiftsCost)}";"${(ev.lastEditedBy || '').replace(/"/g, '""')}"\n`;
                 });
+
+            csv += `\nResumo de Brindes - ${year}\n`;
+            csv += 'Brinde;Valor Unitário;Qtd. Usada no Ano;Custo Total no Ano\n';
+            giftUsage.items.forEach(item => {
+                csv += `"${item.name.replace(/"/g, '""')}";"${formatBRL(item.unitPrice)}";${item.usedQty};"${formatBRL(item.totalCost)}"\n`;
+            });
+            csv += `TOTAL; -;${giftUsage.totalUnitsUsed};"${formatBRL(giftUsage.totalGiftsCost)}"\n`;
 
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
